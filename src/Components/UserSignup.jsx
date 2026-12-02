@@ -270,7 +270,7 @@ function UserSignup() {
   };
 
   return (
-    <div className="auth-viewport">
+    <div className="auth-viewport signup-viewport">
       <div className="auth-container signup-width">
         {/* Brand Bar */}
         <div className="auth-brand-section">

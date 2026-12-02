@@ -61,15 +61,15 @@ function AdminLogin() {
     <div className="admin-login-page">
       <div className="admin-login-container">
         <div className="admin-login-header">
-          <div className="admin-brand-text" style={{ marginBottom: "8px" }}>
-            <strong style={{ fontSize: "26px", color: "var(--admin-red-primary)" }}>BookMyShow</strong>
+          <div className="admin-brand-text admin-login-brand">
+            <strong>BookMyShow</strong>
           </div>
           <h1>Admin Portal</h1>
           <p>Sign in to manage movies, events, users, and bookings</p>
         </div>
 
         {globalError && (
-          <div className="admin-form-error-banner" style={{ marginBottom: "18px" }}>
+          <div className="admin-form-error-banner">
             <span>{globalError}</span>
           </div>
         )}
@@ -130,7 +130,6 @@ function AdminLogin() {
           <button
             type="submit"
             className="admin-btn admin-btn-primary"
-            style={{ width: "100%", padding: "12px", marginTop: "6px" }}
             disabled={isSubmitting}
           >
             {isSubmitting ? "Signing In..." : "Sign In to Admin Portal"}

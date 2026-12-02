@@ -1540,6 +1540,20 @@
   gap: 16px;
 }
 
+.admin-form-grid-two,
+.admin-form-grid-three {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-form-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-form-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .admin-form-group {
   display: flex;
   flex-direction: column;
@@ -1548,6 +1562,69 @@
 
 .admin-form-group.full-width {
   grid-column: 1 / -1;
+}
+
+.admin-form-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--admin-text-main);
+}
+
+.admin-form-input,
+.admin-form-select,
+.admin-form-textarea,
+.admin-form select,
+.admin-form textarea,
+.admin-form input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--admin-border-base);
+  border-radius: var(--admin-radius-md);
+  background: var(--admin-white);
+  color: var(--admin-text-main);
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  outline: none;
+}
+
+.admin-form-select,
+.admin-form select {
+  cursor: pointer;
+}
+
+.admin-form-textarea,
+.admin-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.admin-form-input:focus,
+.admin-form-select:focus,
+.admin-form-textarea:focus,
+.admin-form input:not([type="checkbox"]):focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+  border-color: var(--admin-red-primary);
+  box-shadow: 0 0 0 4px var(--admin-red-glow);
+}
+
+.admin-form-input.error,
+.admin-form-input.has-error {
+  border-color: var(--admin-danger);
+  background: #fffafa;
+}
+
+.admin-form-error {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--admin-danger);
+  margin-top: 1px;
 }
 
 .admin-label {
@@ -1663,29 +1740,39 @@
    Login Page (Signature Red & White Theme)
    ========================================================= */
 
+.admin-login-page,
+.admin-login-page * {
+  box-sizing: border-box;
+}
+
 .admin-login-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(229, 9, 20, 0.15), transparent 30%),
-    radial-gradient(circle at 85% 85%, rgba(153, 27, 27, 0.12), transparent 30%),
-    linear-gradient(135deg, #fffafa 0%, #fff 100%);
+  background-color: #111827;
+  background-image:
+    linear-gradient(rgba(12, 16, 28, 0.62), rgba(12, 16, 28, 0.72)),
+    url("../../assets/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   padding: 24px;
 }
 
 .admin-login-container {
-  width: min(440px, 100%);
-  background: var(--admin-white);
-  border-radius: var(--admin-radius-xl);
-  border: 1px solid var(--admin-red-border);
-  box-shadow: var(--admin-shadow-lg);
-  padding: 36px 32px;
+  width: min(460px, 100%);
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+  padding: 40px 38px;
   display: flex;
   flex-direction: column;
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(12px);
 }
 
 .admin-login-container::before {
@@ -1694,13 +1781,26 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
+  height: 5px;
   background: linear-gradient(90deg, #991b1b, rgb(235, 78, 98), #dc2626);
 }
 
 .admin-login-header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
+}
+
+.admin-login-brand {
+  align-items: center;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.admin-login-brand strong {
+  color: var(--admin-red-primary);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
 }
 
 .admin-login-logo {
@@ -1719,16 +1819,55 @@
 }
 
 .admin-login-header h1 {
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 800;
   color: var(--admin-text-main);
-  margin: 0 0 6px 0;
+  letter-spacing: -0.03em;
+  margin: 0 0 8px;
 }
 
 .admin-login-header p {
   font-size: 14px;
   color: var(--admin-text-muted);
   margin: 0;
+  line-height: 1.55;
+}
+
+.admin-login-container .admin-form {
+  gap: 20px;
+}
+
+.admin-login-container .admin-label {
+  font-size: 13px;
+}
+
+.admin-login-container .admin-input {
+  min-height: 50px;
+  border-radius: 12px;
+  border-color: #dbe2ea;
+}
+
+.admin-login-container .admin-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 4px;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+
+.admin-login-container > .admin-form-error-banner {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 480px) {
+  .admin-login-page {
+    padding: 16px;
+  }
+
+  .admin-login-container {
+    padding: 34px 24px;
+    border-radius: 20px;
+  }
 }
 
 /* Demo Credentials Box */
@@ -1964,6 +2103,11 @@
   }
 
   .admin-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-grid-two,
+  .admin-form-grid-three {
     grid-template-columns: 1fr;
   }
 
@@ -2595,11 +2739,14 @@
    ========================================================= */
 .admin-grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
 .admin-giftcard-box {
+  width: 100%;
+  min-width: 0;
   background: #ffffff;
   border: 1px solid var(--admin-border-base, #e2e8f0);
   border-radius: 16px;
@@ -2739,6 +2886,51 @@
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid #f1f5f9;
+}
+
+.admin-giftcard-actions .admin-btn {
+  flex: 1 1 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.visual-code-chip {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.visual-code-chip code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+  .admin-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-grid-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .visual-middle {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .visual-title {
+    min-width: 0;
+  }
+
+  .admin-giftcard-actions {
+    flex-wrap: wrap;
+  }
+
+  .admin-giftcard-actions .admin-btn {
+    flex: 1 1 calc(50% - 6px);
+  }
 }
 
 .admin-denom-chip {

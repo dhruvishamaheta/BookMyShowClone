@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { isAdminAuthenticated } from "../../utils/adminAuth";
 import { getStoredUsers } from "../../utils/userStorage";
@@ -54,8 +54,6 @@ function AdminGiftCards() {
   const [cards, setCards] = useState([]);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
 
   // Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -230,28 +228,6 @@ function AdminGiftCards() {
   const totalRemaining = cards.reduce((sum, c) => sum + (Number(c.balance !== undefined ? c.balance : c.amount) || 0), 0);
   const totalRedeemed = totalValue - totalRemaining;
 
-  // Filter & Search
-  const filteredCards = useMemo(() => {
-    return cards.filter((card) => {
-      const q = search.trim().toLowerCase();
-      const matchesSearch =
-        !q ||
-        card.title?.toLowerCase().includes(q) ||
-        card.code?.toLowerCase().includes(q) ||
-        card.recipientName?.toLowerCase().includes(q) ||
-        card.recipientEmail?.toLowerCase().includes(q);
-
-      const matchesStatus =
-        statusFilter === "all" ||
-        (statusFilter === "active" && card.status === "active") ||
-        (statusFilter === "redeemed" && (card.status === "redeemed" || card.balance === 0)) ||
-        (statusFilter === "disabled" && card.status === "disabled") ||
-        (statusFilter === "expired" && (card.status === "expired" || new Date(card.expiryDate) < new Date()));
-
-      return matchesSearch && matchesStatus;
-    });
-  }, [cards, search, statusFilter]);
-
   const activeTheme = THEME_OPTIONS.find((t) => t.id === form.themeColor) || THEME_OPTIONS[0];
 
   return (
@@ -329,69 +305,24 @@ function AdminGiftCards() {
         </div>
       </div>
 
-      {/* Filters and Search Bar */}
-      <div className="admin-card" style={{ marginBottom: "20px" }}>
-        <div className="admin-filter-bar">
-          <div className="admin-search-box">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <input
-              type="text"
-              placeholder="Search by code, title, user name, or email..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            {search && (
-              <button type="button" className="admin-search-clear" onClick={() => setSearch("")}>
-                ✕
-              </button>
-            )}
-          </div>
-
-          <div className="admin-tab-group">
-            {[
-              { id: "all", label: "All Cards" },
-              { id: "active", label: "Active" },
-              { id: "redeemed", label: "Redeemed" },
-              { id: "disabled", label: "Disabled" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className={`admin-tab-btn ${statusFilter === tab.id ? "active" : ""}`}
-                onClick={() => setStatusFilter(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Gift Cards Grid / Table */}
       {loading ? (
         <div className="admin-loading-state">
           <div className="admin-spinner" />
           <p>Loading Gift Cards...</p>
         </div>
-      ) : filteredCards.length === 0 ? (
+      ) : cards.length === 0 ? (
         <div className="admin-card admin-empty-card">
           <div className="admin-empty-icon">🎁</div>
           <h3>No Gift Cards Found</h3>
-          <p>
-            {search || statusFilter !== "all"
-              ? "No gift cards match your filter criteria."
-              : "Click 'Issue New Gift Card' above to provide gift cards to users."}
-          </p>
+          <p>Click 'Issue New Gift Card' above to provide gift cards to users.</p>
           <button type="button" className="admin-btn admin-btn-primary" onClick={openCreateModal}>
             Issue First Gift Card
           </button>
         </div>
       ) : (
         <div className="admin-grid-cards">
-          {filteredCards.map((card) => {
+          {cards.map((card) => {
             const cardId = card.id || card._id;
             const theme = THEME_OPTIONS.find((t) => t.id === card.themeColor) || THEME_OPTIONS[0];
             const isExpired = card.expiryDate && new Date(card.expiryDate) < new Date();
@@ -512,7 +443,7 @@ function AdminGiftCards() {
           onClose={() => setIsModalOpen(false)}
           title={isEditMode ? "Edit Gift Card" : "Issue Gift Card to User"}
         >
-          <form onSubmit={handleSubmit} className="admin-form-modern">
+          <form onSubmit={handleSubmit} className="admin-form">
             {/* Live Interactive Preview Card */}
             <div style={{ marginBottom: "20px" }}>
               <label className="admin-form-label" style={{ marginBottom: "8px", display: "block" }}>

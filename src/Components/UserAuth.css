@@ -19,6 +19,40 @@
   -webkit-font-smoothing: antialiased;
 }
 
+.signup-viewport {
+  background-color: #181b24;
+  background-image:
+    linear-gradient(rgba(18, 24, 38, 0.62), rgba(18, 24, 38, 0.72)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyr1K5AsHQ0LsT_RC5gF8CHrj_EG9xeE0kDx2Yp3x5rw&s=10");
+  background-size: cover;
+  background-position: center;
+}
+
+.signup-viewport .auth-title {
+  color: #ffffff;
+}
+
+.signup-viewport .auth-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.login-viewport {
+  background-color: #181b24;
+  background-image:
+    linear-gradient(rgba(18, 24, 38, 0.62), rgba(18, 24, 38, 0.72)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfdKnS_DE9PJNu4B333PBHOOMjaQpAq-ND-3TOw3ncGQ&s=10");
+  background-size: cover;
+  background-position: center;
+}
+
+.login-viewport .auth-title {
+  color: #ffffff;
+}
+
+.login-viewport .auth-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+}
+
 .auth-container {
   width: 100%;
   max-width: 440px;
@@ -29,6 +63,10 @@
 }
 
 .auth-container.signup-width {
+  max-width: 600px;
+}
+
+.auth-container.login-width {
   max-width: 470px;
 }
 

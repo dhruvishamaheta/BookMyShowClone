@@ -610,9 +610,9 @@ function AdminOffers() {
           title={modalMode === "create" ? "Create New Offer / Discount" : `Edit Offer: ${formData.code}`}
           onClose={() => setIsModalOpen(false)}
         >
-          <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <form onSubmit={handleSubmit} className="admin-form">
             {/* Title & Code */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+            <div className="admin-form-grid-two">
               <div className="admin-form-group">
                 <label className="admin-form-label">
                   Offer Title <span style={{ color: "#ef4444" }}>*</span>
@@ -644,7 +644,7 @@ function AdminOffers() {
             </div>
 
             {/* Category & Badge */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+            <div className="admin-form-grid-two">
               <div className="admin-form-group">
                 <label className="admin-form-label">Offer Category</label>
                 <select
@@ -673,7 +673,7 @@ function AdminOffers() {
             </div>
 
             {/* Discount Type & Value */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "16px" }}>
+            <div className="admin-form-grid-three">
               <div className="admin-form-group">
                 <label className="admin-form-label">Discount Type</label>
                 <select
@@ -721,7 +721,7 @@ function AdminOffers() {
             </div>
 
             {/* Min Order & Applicable Category */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+            <div className="admin-form-grid-two">
               <div className="admin-form-group">
                 <label className="admin-form-label">Min Booking Total (₹)</label>
                 <input
@@ -751,7 +751,7 @@ function AdminOffers() {
             </div>
 
             {/* Validity Dates */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+            <div className="admin-form-grid-two">
               <div className="admin-form-group">
                 <label className="admin-form-label">Start Date</label>
                 <input

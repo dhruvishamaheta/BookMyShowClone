@@ -345,8 +345,8 @@ function UserLogin() {
   const isPasswordValid = touched.password && !errors.password && password.length >= 4;
 
   return (
-    <div className="auth-viewport">
-      <div className="auth-container">
+    <div className="auth-viewport login-viewport">
+      <div className="auth-container login-width">
         {/* Brand Bar */}
         <div className="auth-brand-section">
           <Link to="/" className="auth-brand-logo">
